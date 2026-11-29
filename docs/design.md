@@ -163,4 +163,10 @@ El informe completo y las 80 capturas se conservaron como artefacto de la ejecuc
 
 ## Corrección documental
 
-El README se actualizó para reflejar que no se publicarán retratos individuales y para aclarar la situación de los recursos referenciales de los ejes y sus licencias. La decisión sobre imágenes individuales queda cerrada: no se crearán ni solicitarán.
+El README se actualizó para reflejar que no se publicarán retratos individuales y que las imágenes de los ejes tienen licencias confirmadas para uso en el sitio. La decisión sobre imágenes individuales queda cerrada: no se crearán ni solicitarán.
+
+
+## Confirmaciones finales del proyecto
+
+- Los recursos visuales de los cinco ejes tienen licencia confirmada para su uso en el sitio; no se requiere reemplazo ni revisión de licencias.
+- CEAT Te Escucha: el formulario oficial fue probado con un envío real y funciona correctamente.
