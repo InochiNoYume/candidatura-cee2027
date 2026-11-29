@@ -2598,3 +2598,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline-offset:4px}
 @media(prefers-reduced-motion:reduce){
   .quick-access-card:before,.team-card:after,.axis-visual img{transition:none!important}
 }
+
+/* Keep the five project pillars on the same visual rhythm; avoid an artificial oversized fifth card. */
+.pillar-card:nth-child(5){grid-column:auto}
+@media(min-width:1041px){.pillar-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
