@@ -138,3 +138,10 @@ El resultado debe ser sobrio y memorable, sin exceso de efectos, sin una cuadrí
 - Validación estructural y auditoría responsive completadas con éxito.
 - Se conservan paleta, contenido, arquitectura, eje complementario y dependencias.
 - Antes de fusionar: completar la revisión página por página e interacciones globales, considerar los avisos externos de Lighthouse, y revisar los cambios de la PR en conjunto.
+
+
+## Segunda revisión de legibilidad (29-11-2026)
+
+Se refinan las tarjetas de integrantes: textos descriptivos y responsabilidades con tamaños legibles, etiquetas de rol con escala controlada, resumen de funciones con área táctil mínima de 44 px y distribución de dos columnas en tablet / una columna en móvil. Se conserva el diseño de escritorio y la fotografía grupal.
+
+Validación pendiente para este commit: CI y auditoría visual automatizada se dispararon tras el cambio; revisar sus resultados y capturas antes de aprobar el PR.
