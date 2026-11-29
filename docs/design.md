@@ -115,3 +115,26 @@ El resultado debe ser sobrio y memorable, sin exceso de efectos, sin una cuadrí
 - Nuevas funciones, integraciones, formularios o servicios.
 - Publicar como realizadas iniciativas que son propuestas.
 - Reemplazar la arquitectura estática por un framework.
+
+
+## Auditoría de la primera implementación (29-11-2026)
+
+**Resultado de la rama preview** `docs/design-system-plan`, commit `e445cfb`:
+
+- CI / Site quality checks: **correcto**.
+- Auditoría responsive: **120/120** combinaciones (20 rutas × 6 viewports); **0 fallos bloqueantes**, **0 problemas de accesibilidad axe** y **80/80 capturas**.
+- Asistente CEE: **7/7 pruebas**.
+- Lighthouse (páginas principales, móvil / escritorio):
+  - Performance: Inicio 81 / 100 y 100 / 100; Nuestra lista 77 / 100 y 97 / 100; Proyecto 100 / 100 y 100 / 100; CEAT Te Escucha 75 / 100 y 91 / 100.
+  - Accesibilidad: **100 / 100** en las ocho ejecuciones.
+  - Best Practices: **96 / 100** en todas; Lighthouse detectó errores de consola ligados a Cloudflare Insights/RUM con bloqueo CORS de un recurso externo.
+  - SEO: **69 / 100** en todas las páginas auditadas por la directiva de respuesta `X-Robots-Tag: noindex` del entorno preview. No quitar ni alterar esa protección del preview; volver a auditar SEO en el dominio de producción si corresponde.
+- Capturas de Inicio, Nuestra lista y Proyecto revisadas en móvil, tablet y escritorio: la composición general se mantiene estable y no se observaron defectos visuales bloqueantes en esta revisión inicial.
+
+
+## Estado actualizado
+
+- Primera capa del sistema editorial CSS aplicada y desplegada en preview.
+- Validación estructural y auditoría responsive completadas con éxito.
+- Se conservan paleta, contenido, arquitectura, eje complementario y dependencias.
+- Antes de fusionar: completar la revisión página por página e interacciones globales, considerar los avisos externos de Lighthouse, y revisar los cambios de la PR en conjunto.
