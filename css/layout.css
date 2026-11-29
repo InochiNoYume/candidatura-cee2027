@@ -2519,3 +2519,82 @@ body:not(.menu-open) .cee-assistant-launcher { z-index: 800 !important; }
   font-size: 12px;
   border-top: 1px solid var(--border-soft);
 }
+
+
+/* ──────────────────────────────────────────────────────────────
+   Evolución visual · PR28
+   Dirección editorial, sin modificar la paleta institucional.
+   ────────────────────────────────────────────────────────────── */
+:root{
+  --cee-display: Georgia, "Times New Roman", serif;
+  --cee-body: "DM Sans", "Trebuchet MS", sans-serif;
+  --cee-motion: cubic-bezier(.22,.68,.2,1);
+  --cee-space-section: clamp(64px, 8vw, 112px);
+}
+body{font-family:var(--cee-body)}
+h1,h2,.section h2,.page-hero h1,.hero h1,.axis-top h2,.subheading{
+  font-family:var(--cee-display);
+  font-weight:700;
+  letter-spacing:-.035em;
+}
+.hero h1,.page-hero h1{letter-spacing:-.045em}
+.eyebrow{letter-spacing:.19em}
+.section-heading{position:relative}
+.section-heading h2{max-width:18ch;text-wrap:balance}
+.intro-grid>div:first-child h2{max-width:16ch;text-wrap:balance}
+.hero-content{isolation:isolate}
+.hero-grid{opacity:.8}
+.hero:before,.hero:after,.page-hero:after{pointer-events:none}
+.hero-visual-group-photo img{filter:drop-shadow(0 18px 32px rgba(0,0,0,.13))}
+.quick-access-card,.pillar-card,.team-card,.axis-card,.contact-card,.work-method-card,.public-info-card,.status-item,.faq-item{
+  transition:transform .32s var(--cee-motion),box-shadow .32s var(--cee-motion),border-color .32s var(--cee-motion);
+}
+.quick-access-card{position:relative;isolation:isolate;overflow:hidden}
+.quick-access-card:before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--brand);transform:scaleY(.12);transform-origin:top;
+  transition:transform .36s var(--cee-motion);opacity:.8;
+}
+.quick-access-card:hover:before,.quick-access-card:focus-visible:before{transform:scaleY(1)}
+.quick-access-card h3{max-width:20ch;text-wrap:balance}
+.pillar-card{overflow:hidden}
+.pillar-card .pillar-number{display:flex;align-items:center;gap:10px}
+.pillar-card .pillar-number:after{content:"";height:1px;flex:1;background:var(--border-soft)}
+.pillar-card:hover,.pillar-card:focus-visible{transform:translateY(-4px)}
+.pillar-card:nth-child(5){grid-column:span 2}
+.team-card{position:relative}
+.team-card:after{content:"";position:absolute;right:18px;bottom:18px;width:22px;height:1px;background:var(--border-soft);transition:width .3s var(--cee-motion)}
+.team-card:hover:after{width:46px}
+.axis-card{position:relative;overflow:hidden}
+.axis-card:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--brand);opacity:.6}
+.axis-visual{overflow:hidden}
+.axis-visual img{transition:transform .55s var(--cee-motion),filter .55s var(--cee-motion)}
+.axis-card:hover .axis-visual img{transform:scale(1.025)}
+.button,.nav-cta,.arrow-link,.text-link{transition:transform .24s var(--cee-motion),opacity .24s var(--cee-motion),background-color .24s var(--cee-motion)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline-offset:4px}
+.site-nav a:not(.nav-cta){padding-block:5px}
+.site-nav a:not(.nav-cta):after{transition:right .3s var(--cee-motion)}
+.content-section .lead-copy{max-width:72ch}
+.notice,.status-item,.faq-item{transition:border-color .24s var(--cee-motion),background-color .24s var(--cee-motion)}
+.status-item:hover{border-color:var(--brand)}
+.site-footer .footer-links a{text-underline-offset:3px;text-decoration-color:transparent;transition:text-decoration-color .2s}
+.site-footer .footer-links a:hover{text-decoration-color:currentColor}
+@media(min-width:1041px){
+  .hero-content{padding-top:clamp(92px,9vw,128px);padding-bottom:clamp(100px,10vw,136px)}
+  .hero h1{max-width:12ch}
+  .section-heading{margin-bottom:clamp(28px,4vw,48px)}
+  .quick-access-grid{gap:clamp(14px,2vw,24px)}
+}
+@media(min-width:761px) and (max-width:1040px){
+  .pillar-card:nth-child(5){grid-column:span 2}
+  .section-heading h2{max-width:24ch}
+}
+@media(max-width:760px){
+  .section-heading h2,.intro-grid>div:first-child h2{max-width:100%}
+  .pillar-card:nth-child(5){grid-column:auto}
+  .quick-access-card:before{transform:scaleX(.12);transform-origin:left;transition:transform .36s var(--cee-motion)}
+  .quick-access-card:hover:before,.quick-access-card:focus-visible:before{transform:scaleX(1)}
+}
+@media(prefers-reduced-motion:reduce){
+  .quick-access-card:before,.team-card:after,.axis-visual img{transition:none!important}
+}
