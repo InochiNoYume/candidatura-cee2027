@@ -145,3 +145,22 @@ El resultado debe ser sobrio y memorable, sin exceso de efectos, sin una cuadrí
 Se refinan las tarjetas de integrantes: textos descriptivos y responsabilidades con tamaños legibles, etiquetas de rol con escala controlada, resumen de funciones con área táctil mínima de 44 px y distribución de dos columnas en tablet / una columna en móvil. Se conserva el diseño de escritorio y la fotografía grupal.
 
 Validación pendiente para este commit: CI y auditoría visual automatizada se dispararon tras el cambio; revisar sus resultados y capturas antes de aprobar el PR.
+
+
+## Auditoría de cierre del rediseño (29-11-2026)
+
+La auditoría live del commit `418c38b` terminó correctamente:
+
+- **120/120** pruebas de página y viewport (20 rutas × 6 tamaños), **0 fallos bloqueantes**, **0 violaciones axe**, **80/80 capturas**, **sin advertencias ni fallos reportados**.
+- **Asistente CEE: 7/7** pruebas (ejes, integrantes/cargos, agenda, transparencia, audiencia estudiantil, audiencia docente y pregunta fuera de alcance). Las respuestas no expusieron metadatos de fuente.
+- **Lighthouse accesibilidad: 100/100** en las 8 ejecuciones (4 páginas × móvil/escritorio).
+- **Performance:** Inicio 81 móvil / 100 escritorio; Nuestra lista 76 / 97; Proyecto 100 / 100; CEAT Te Escucha 75 / 91.
+- **Best Practices: 96/100** en todas las ejecuciones, con aviso de consola externo de Cloudflare Web Analytics/RUM (CORS en Preview). No se modificó la analítica.
+- **SEO: 69/100** en Preview por su protección de indexación `noindex`, que debe mantenerse.
+- Se revisaron visualmente capturas recientes de Nuestra lista en móvil, tablet y escritorio: el grupo fotográfico se mantiene completo, la lista es una columna en móvil y dos en tablet; en escritorio se distribuye en cuatro columnas. Las tarjetas y roles se leen y los asesores permanecen separados y sin confirmar. No se detectó un defecto visual bloqueante en estas capturas.
+
+El informe completo y las 80 capturas se conservaron como artefacto de la ejecución de GitHub Actions. Estos resultados corresponden a la auditoría del commit `418c38b`; la revisión del README en el commit siguiente no altera los estilos. La auditoría de ese último commit está en curso.
+
+## Corrección documental
+
+El README se actualizó para reflejar que no se publicarán retratos individuales y para aclarar la situación de los recursos referenciales de los ejes y sus licencias. La decisión sobre imágenes individuales queda cerrada: no se crearán ni solicitarán.
