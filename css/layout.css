@@ -2602,3 +2602,18 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline-offset:4px}
 /* Keep the five project pillars on the same visual rhythm; avoid an artificial oversized fifth card. */
 .pillar-card:nth-child(5){grid-column:auto}
 @media(min-width:1041px){.pillar-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+
+/* PR28 · Legibilidad editorial de los textos secundarios */
+.quick-access-card p,
+.pillar-card p,
+.team-card p,
+.initiative p{
+  font-size:clamp(12.5px,.86vw,13.5px);
+  line-height:1.58;
+}
+.axis-card>p{font-size:clamp(14px,1vw,15px);line-height:1.62}
+@media(max-width:760px){
+  .quick-access-card p,.pillar-card p,.team-card p,.initiative p{font-size:13px}
+  .axis-card>p{font-size:14px}
+}
