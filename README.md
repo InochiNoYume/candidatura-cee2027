@@ -90,7 +90,7 @@ Las fechas y los contenidos deben mantenerse alineados con la documentación ofi
 
 ## Fotografías e identidad visual
 
-Las cinco imágenes JPEG de los ejes están integradas en `pages/proyecto.html` como material estrictamente referencial y llevan un aviso visible que indica que fueron localizadas mediante Google Imágenes y que se actualizarán próximamente. Google Imágenes es un buscador, no el autor ni una licencia de uso: antes de mantener estas imágenes en producción se deben verificar sus fuentes y permisos, o reemplazarlas por fotografías propias autorizadas del CEAT. Las ilustraciones SVG de `assets/images/illustrations/` se conservan como respaldo dentro de cada elemento `<picture>`. La portada y el bloque «Tu voz también construye» siguen pendientes de fotografías reales autorizadas.
+Las cinco imágenes JPEG de los ejes están integradas en `pages/proyecto.html` y cuentan con licencias de uso confirmadas para este proyecto. Las ilustraciones SVG de `assets/images/illustrations/` se conservan como respaldo dentro de cada elemento `<picture>`. La portada y el bloque «Tu voz también construye» siguen pendientes de fotografías reales autorizadas.
 
 ### Recursos visuales y carpetas de imágenes
 
@@ -101,7 +101,7 @@ Las carpetas de recursos incluyen un `README.md` con instrucciones y nombres pre
 | Inicio · imagen principal | `assets/images/inicio/` | `portada-inicio.webp` | Ilustración/placeholder de portada; fotografía real no requerida para el cierre técnico. |
 | Inicio · «Tu voz también construye» | `assets/images/inicio/` | `tu-voz-tambien-construye.webp` | Imagen integrada y conservada. |
 | Nuestra lista · visual grupal | `assets/images/grupo/` | Fotografía grupal/ilustración referencial | Sin retratos individuales; usar únicamente recursos autorizados. |
-| Proyecto · ejes 1 al 5 | `assets/images/ejes/` | Cinco JPEG en la carpeta, documentados en README | Recursos referenciales; verificar licencias o reemplazar antes de uso definitivo. |
+| Proyecto · ejes 1 al 5 | `assets/images/ejes/` | Cinco JPEG en la carpeta, documentados en README | Imágenes licenciadas y autorizadas para uso en el sitio. |
 | Noticias | `assets/images/noticias/` | `AAAA-MM-DD-titulo-noticia.webp` | Solo cuando se publiquen noticias reales. |
 | Galería y Memoria | `assets/images/actividades/` | `AAAA-MM-DD-nombre-de-actividad-01.webp` | Solo registros reales autorizados, cuando estas secciones se habiliten. |
 | Comunidad TP | `assets/images/comunidad-tp/` | Recursos por proyecto/especialidad | Opcional; no inventar proyectos ni imágenes. |
@@ -110,7 +110,7 @@ Agenda, Transparencia, Actas, Informes, Contacto y Preguntas no necesitan fotogr
 
 **Formato:** WebP optimizado como primera opción; JPG/JPEG cuando corresponda. Conserva la extensión real del archivo y usa minúsculas, sin tildes ni espacios. No renombres archivos para simular otro formato.
 
-Las imágenes de los ejes proceden de búsquedas referenciales y requieren verificar origen/licencia o sustituirlas por recursos propios autorizados antes de considerarlas definitivas. Las imágenes de estudiantes deben contar con las autorizaciones correspondientes. Los cambios de recursos requieren actualizar las referencias HTML/CSS y revisar encuadre, proporción, peso, texto alternativo y adaptación a móvil/tablet/escritorio.
+Las imágenes de los ejes cuentan con licencias de uso confirmadas y se pueden mantener en el sitio. Las imágenes de estudiantes deben contar con las autorizaciones correspondientes. Los cambios de recursos requieren actualizar las referencias HTML/CSS y revisar encuadre, proporción, peso, texto alternativo y adaptación a móvil/tablet/escritorio.
 
 ## Asistente informativo
 
@@ -202,9 +202,9 @@ La PR #21 permanece abierta y sin fusionar. La vista previa no sustituye una apr
 - Repetir Lighthouse después de los cambios y comparar varias ejecuciones.
 - Probar el asistente en producción con preguntas normales y errores controlados, sin exponer secretos ni generar solicitudes innecesarias.
 - Instagram oficial confirmado e integrado: https://www.instagram.com/candidatura_cee2027.ceat/.
-- CEAT Te Escucha integrado con el formulario oficial: https://forms.gle/98kiwQV8nJ6j6F3B6. Falta probar el envío real.
+- CEAT Te Escucha integrado con el formulario oficial: https://forms.gle/98kiwQV8nJ6j6F3B6. El envío real fue probado y funciona correctamente.
 - No existe correo de candidatura; se retiró del sitio.
-- Incorporar las fotografías reales autorizadas y repetir la auditoría final.
+- Recursos visuales de los ejes licenciados y autorizados; no se requiere reemplazarlos.
 
 Las pruebas automatizadas no sustituyen la revisión visual ni garantizan por sí solas el comportamiento de servicios externos como Gemini.
 
