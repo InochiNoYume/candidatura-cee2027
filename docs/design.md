@@ -90,11 +90,11 @@ El resultado debe ser sobrio y memorable, sin exceso de efectos, sin una cuadrí
 
 ## Fases de ejecución
 
-1. **Auditoría y especificación (este PR):** documentar principios, alcance, restricciones y criterios de aceptación en `design.md`.
-2. **Fundamentos visuales:** definir tokens tipográficos, escala, ritmo, capas y componentes comunes dentro de la paleta existente.
-3. **Renovación por páginas:** Inicio, Nuestra lista, Proyecto y páginas informativas, priorizando las más visibles y corrigiendo en contexto.
-4. **Interacciones:** animaciones y estados con accesibilidad y rendimiento en mente.
-5. **Revisión responsive y visual:** comparar capturas de móvil, tablet y escritorio; corregir fallos reales.
+1. **Auditoría y especificación:** documentada en `design.md`; base visual y primeros refinamientos CSS ya implementados en este PR.
+2. **Fundamentos visuales:** en curso; tokens editoriales, tipografía display serif, microinteracciones, tratamiento de componentes y ritmo responsive añadidos.
+3. **Renovación por páginas:** pendiente de revisión visual por página y ajustes específicos.
+4. **Interacciones:** refinamientos CSS globales aplicados; falta validar interacciones concretas en capturas y dispositivos.
+5. **Revisión responsive y visual:** pendiente de capturas y comprobaciones de render real.
 6. **Auditoría final:** CI, enlaces, estructura, accesibilidad, consola, rendimiento y capturas; resolver errores antes de considerar el trabajo listo.
 
 ## Criterios de aceptación
