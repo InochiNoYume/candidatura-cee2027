@@ -2617,3 +2617,23 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline-offset:4px}
   .quick-access-card p,.pillar-card p,.team-card p,.initiative p{font-size:13px}
   .axis-card>p{font-size:14px}
 }
+
+
+/* PR28 · perfiles: lectura cómoda y controles accesibles en pantallas pequeñas */
+.team-card .role{font-size:clamp(10.5px,.82vw,11.5px);line-height:1.5}
+.team-card p{font-size:13px;line-height:1.65}
+.team-responsibilities summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12.5px}
+.team-responsibilities summary:after{float:none;flex:0 0 auto}
+.team-responsibilities p{font-size:13px;line-height:1.65}
+@media(min-width:761px) and (max-width:1040px){
+  .team-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .team-card{padding:clamp(18px,2.4vw,24px)}
+}
+@media(max-width:760px){
+  .team-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+  .team-card{padding:18px}
+  .team-card .role{font-size:11px;letter-spacing:.07em}
+  .team-card p{font-size:13.5px}
+  .team-responsibilities summary{font-size:13px}
+  .team-responsibilities p{font-size:13.5px}
+}
