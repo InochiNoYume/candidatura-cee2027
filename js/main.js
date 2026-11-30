@@ -20,7 +20,7 @@
   const footerLinks = document.querySelector(".footer-links");
   const escapeAttr = value => String(value).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
   const item = (file,label,description,icon) => ({
-    href: pageBase + file, label, description, icon
+    href: pageBase + file.replace(/\.html(?=#|$)/, ""), label, description, icon
   });
   const groups = [
     { id:"candidatura", label:"La candidatura", icon:"✦", description:"Conoce al equipo y su propuesta.", items:[
