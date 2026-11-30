@@ -82,7 +82,7 @@ try {
           imagesWithoutAlt: [...document.images].filter(image => !image.hasAttribute("alt")).length
         }));
         const axe = await new AxeBuilder({ page })
-          .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"])
+          .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
           .analyze();
         // Prueba funcional de cada filtro: compara lo visible con sus categorías reales.
         const filterChecks = await page.evaluate(() => {
