@@ -471,7 +471,7 @@
         headers:{"Content-Type":"application/json"},
         body:JSON.stringify({question}),
         // Cubre el timeout de Gemini y un reintento acotado.
-        signal: AbortSignal.timeout(55000)
+        signal: AbortSignal.timeout(75000)
       });
       const payload = await response.json().catch(() => ({}));
       window.clearTimeout(pendingTimer);
