@@ -105,7 +105,7 @@
     reportCopy.append(reportHeading, reportFirst, reportSecond, reportLink);
     reportInner.append(reportIcon, reportCopy);
     reportSection.append(reportInner);
-    reportFooter.insertAdjacentElement("afterbegin", reportSection);
+    reportFooter.insertAdjacentElement("beforebegin", reportSection);
   }
 
   const menuButton = document.querySelector(".menu-toggle");
