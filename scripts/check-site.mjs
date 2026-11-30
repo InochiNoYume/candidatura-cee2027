@@ -136,21 +136,21 @@ const sitemap = read("sitemap.xml");
 const sitemapUrls = [...sitemap.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/g)].map(match => match[1].trim());
 const expectedSitemapUrls = [
   "https://candidatura-cee2027.pages.dev/",
-  "https://candidatura-cee2027.pages.dev/pages/lista.html",
-  "https://candidatura-cee2027.pages.dev/pages/proyecto.html",
-  "https://candidatura-cee2027.pages.dev/pages/agenda.html",
-  "https://candidatura-cee2027.pages.dev/pages/transparencia.html",
-  "https://candidatura-cee2027.pages.dev/pages/noticias.html",
-  "https://candidatura-cee2027.pages.dev/pages/galeria.html",
-  "https://candidatura-cee2027.pages.dev/pages/escucha.html",
-  "https://candidatura-cee2027.pages.dev/pages/preguntas.html",
-  "https://candidatura-cee2027.pages.dev/pages/contacto.html",
-  "https://candidatura-cee2027.pages.dev/pages/actas.html",
-  "https://candidatura-cee2027.pages.dev/pages/informes.html",
-  "https://candidatura-cee2027.pages.dev/pages/comunidad-tp.html",
-  "https://candidatura-cee2027.pages.dev/pages/memoria.html",
-  "https://candidatura-cee2027.pages.dev/pages/terminos-privacidad.html",
-  "https://candidatura-cee2027.pages.dev/pages/buscar.html"
+  "https://candidatura-cee2027.pages.dev/pages/lista",
+  "https://candidatura-cee2027.pages.dev/pages/proyecto",
+  "https://candidatura-cee2027.pages.dev/pages/agenda",
+  "https://candidatura-cee2027.pages.dev/pages/transparencia",
+  "https://candidatura-cee2027.pages.dev/pages/noticias",
+  "https://candidatura-cee2027.pages.dev/pages/galeria",
+  "https://candidatura-cee2027.pages.dev/pages/escucha",
+  "https://candidatura-cee2027.pages.dev/pages/preguntas",
+  "https://candidatura-cee2027.pages.dev/pages/contacto",
+  "https://candidatura-cee2027.pages.dev/pages/actas",
+  "https://candidatura-cee2027.pages.dev/pages/informes",
+  "https://candidatura-cee2027.pages.dev/pages/comunidad-tp",
+  "https://candidatura-cee2027.pages.dev/pages/memoria",
+  "https://candidatura-cee2027.pages.dev/pages/terminos-privacidad",
+  "https://candidatura-cee2027.pages.dev/pages/buscar"
 ];
 if (sitemapUrls.length !== expectedSitemapUrls.length) failures.push("Sitemap: número de rutas indexables incorrecto");
 for (const url of expectedSitemapUrls) if (!sitemapUrls.includes(url)) failures.push("Sitemap: falta URL canonical " + url);
