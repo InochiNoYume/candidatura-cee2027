@@ -2851,7 +2851,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline-offset:4px}
   .team-group-illustration img { width: 100%; height: auto; max-height: 520px; aspect-ratio: 16 / 9; object-fit: contain; }
   .escucha-banner-frame { width: min(100%, 820px); margin-inline: auto; }
   .escucha-banner-frame img { max-height: 420px; aspect-ratio: 16 / 9; object-fit: contain; }
-  .listen-banner-visual { flex: 0 1 360px; width: min(360px, 32vw); height: auto; aspect-ratio: 2 / 1; }
+  .listen-visual { flex: 0 1 360px; width: min(360px, 32vw); height: auto; aspect-ratio: 2 / 1; }
 }
 #contenido .content-narrow, #search-results, #search-results > *, #site-search { min-width: 0; max-width: 100%; }
 #search-results > * { overflow-wrap: anywhere; }
