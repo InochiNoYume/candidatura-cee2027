@@ -2798,3 +2798,39 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline-offset:4px}
     max-height: none !important;
   }
 }
+
+
+/* PR30 follow-up: keep search label as a single real element; avoid pseudo-label duplication. */
+@media (max-width: 1180px) {
+  .site-header .site-nav > a.nav-search::after {
+    content: none !important;
+    display: none !important;
+  }
+  .site-header .site-nav > a.nav-search .nav-search-label {
+    display: inline !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    clip: auto !important;
+    clip-path: none !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    white-space: normal !important;
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+  }
+  .site-header .nav-item-copy {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    width: auto !important;
+    min-width: 0 !important;
+  }
+  .site-header .nav-item-arrow {
+    display: inline-flex !important;
+    align-self: flex-start !important;
+    flex: 0 0 auto !important;
+    margin-left: auto !important;
+    opacity: 1 !important;
+  }
+}
