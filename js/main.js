@@ -517,7 +517,7 @@
 
   // Rastro de partículas para mouse, lápiz y toques.
   // El canvas solo anima mientras hay partículas y se detiene al ocultar la página.
-  if (!reduceMotion && "requestAnimationFrame" in window) {
+  if (!reduceMotion && "requestAnimationFrame" in window && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
     const trailCanvas = document.createElement("canvas");
     trailCanvas.className = "cee-pointer-trail";
     trailCanvas.setAttribute("aria-hidden","true");
