@@ -2722,23 +2722,77 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline-offset:4px}
 }
 
 
-/* Correcciones de legibilidad para elementos del menú desplegable en móvil. */
-@media(max-width:1180px){
- .site-header .nav-dropdown-panel{width:100%;max-width:100%;box-sizing:border-box;overflow:hidden}
- .site-header .nav-panel-items{width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}
- .site-header .nav-item-copy{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
- .site-header .nav-item-title,.site-header .nav-item-description{display:block;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:normal}
- .site-header .nav-item-title{font-size:13px;line-height:1.35}
- .site-header .nav-item-description{font-size:11px;line-height:1.45}
- .site-header .nav-item-arrow{flex:0 0 auto;opacity:1}
-}
-@media(max-width:560px){
- .site-header .nav-panel-items{grid-template-columns:minmax(0,1fr)}
- .site-header .nav-item{width:100%;box-sizing:border-box;gap:9px}
- .site-header .nav-item-copy{width:calc(100% - 42px)}
-}
 
-/* Mobile navigation: prevent clipped pseudo-text and CTA overlap in the scroll panel. */
+/* PR30 · Mobile dropdown and navigation layout fixes (consolidated). */
+@media (max-width: 1180px) {
+  .site-header .nav-dropdown-panel {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow: visible;
+    height: auto;
+    max-height: none;
+  }
+  .site-header .nav-panel-items {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .site-header .nav-item {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+  }
+  .site-header .nav-item-copy {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    width: auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .site-header .nav-item-title,
+  .site-header .nav-item-description {
+    display: block;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+  .site-header .nav-item-title { font-size: 13px; line-height: 1.35; }
+  .site-header .nav-item-description { font-size: 11px; line-height: 1.45; }
+  .site-header .nav-item-arrow {
+    display: inline-flex;
+    align-self: flex-start;
+    flex: 0 0 auto;
+    margin-left: auto;
+    opacity: 1;
+  }
+  .site-header .site-nav > a.nav-search::after {
+    content: none !important;
+    display: none !important;
+  }
+  .site-header .site-nav > a.nav-search .nav-search-label {
+    display: inline;
+    position: static;
+    width: auto;
+    height: auto;
+    clip: auto;
+    clip-path: none;
+    overflow: visible;
+    margin: 0;
+    white-space: normal;
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+}
+@media (max-width: 560px) {
+  .site-header .nav-panel-items { grid-template-columns: minmax(0, 1fr); }
+  .site-header .nav-item { gap: 9px; }
+}
 @media (max-width: 1180px) {
   body.menu-open .site-header .site-nav {
     display: flex !important;
@@ -2764,22 +2818,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline-offset:4px}
     justify-content: flex-start !important;
     overflow: visible !important;
   }
-  body.menu-open .site-header .site-nav > .nav-search::after {
-    content: none !important;
-    display: none !important;
-  }
-  body.menu-open .site-header .nav-search-label {
-    display: inline !important;
-    position: static !important;
-    width: auto !important;
-    height: auto !important;
-    margin: 0 !important;
-    overflow: visible !important;
-    clip: auto !important;
-    white-space: normal !important;
-    font-size: 14px !important;
-    line-height: 1.4 !important;
-  }
   body.menu-open .site-header .site-nav > .nav-cta {
     display: flex !important;
     position: relative !important;
@@ -2791,46 +2829,5 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline-offset:4px}
     align-items: center !important;
     justify-content: center !important;
     box-sizing: border-box !important;
-  }
-  body.menu-open .site-header .nav-dropdown-panel {
-    overflow: visible !important;
-    height: auto !important;
-    max-height: none !important;
-  }
-}
-
-
-/* PR30 follow-up: keep search label as a single real element; avoid pseudo-label duplication. */
-@media (max-width: 1180px) {
-  .site-header .site-nav > a.nav-search::after {
-    content: none !important;
-    display: none !important;
-  }
-  .site-header .site-nav > a.nav-search .nav-search-label {
-    display: inline !important;
-    position: static !important;
-    width: auto !important;
-    height: auto !important;
-    clip: auto !important;
-    clip-path: none !important;
-    overflow: visible !important;
-    margin: 0 !important;
-    white-space: normal !important;
-    flex: 0 1 auto !important;
-    min-width: 0 !important;
-  }
-  .site-header .nav-item-copy {
-    display: flex !important;
-    flex: 1 1 auto !important;
-    flex-direction: column !important;
-    width: auto !important;
-    min-width: 0 !important;
-  }
-  .site-header .nav-item-arrow {
-    display: inline-flex !important;
-    align-self: flex-start !important;
-    flex: 0 0 auto !important;
-    margin-left: auto !important;
-    opacity: 1 !important;
   }
 }
