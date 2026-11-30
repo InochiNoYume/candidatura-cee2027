@@ -2637,3 +2637,86 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline-offset:4px}
   .team-responsibilities summary{font-size:13px}
   .team-responsibilities p{font-size:13.5px}
 }
+
+
+/* PR29 · Ajuste visual en escritorio/tablet: foto grupal y tarjetas de ejes */
+@media (min-width: 1101px) {
+  .hero-content { max-width: 52% !important; }
+  .hero-visual-group-photo {
+    width: min(37%, 480px) !important;
+    max-width: 39% !important;
+    right: 4% !important;
+    aspect-ratio: 1.42 !important;
+  }
+  .hero-visual-group-photo img {
+    object-fit: contain !important;
+    object-position: center !important;
+  }
+  .team-group-illustration {
+    width: min(100%, 860px) !important;
+    margin: 30px auto 44px !important;
+  }
+  .team-group-illustration img {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 390px !important;
+    aspect-ratio: 1400 / 620 !important;
+    object-fit: contain !important;
+    object-position: center !important;
+  }
+  .pillars-section .pillar-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+  }
+  .pillars-section .pillar-card {
+    min-height: 350px !important;
+    padding: 26px !important;
+  }
+  .pillars-section .pillar-card h3 {
+    font-size: clamp(18px, 1.5vw, 21px) !important;
+    line-height: 1.35 !important;
+    text-wrap: pretty !important;
+  }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .hero { min-height: 700px !important; }
+  .hero-content {
+    max-width: 51% !important;
+    padding: 72px 0 90px !important;
+  }
+  .hero-content h1 {
+    font-size: clamp(38px, 4.4vw, 52px) !important;
+    line-height: 1.06 !important;
+  }
+  .hero-content .hero-lead { font-size: clamp(14px, 1.55vw, 16px) !important; }
+  .hero-visual-group-photo {
+    width: min(42%, 450px) !important;
+    max-width: 44% !important;
+    right: 3% !important;
+    aspect-ratio: 1.42 !important;
+  }
+  .hero-visual-group-photo img {
+    object-fit: contain !important;
+    object-position: center !important;
+  }
+  .team-group-illustration {
+    width: min(100%, 700px) !important;
+    margin: 26px auto 38px !important;
+  }
+  .team-group-illustration img {
+    max-height: 340px !important;
+    aspect-ratio: 1400 / 620 !important;
+    object-fit: contain !important;
+    object-position: center !important;
+  }
+  .pillars-section .pillar-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+  .pillars-section .pillar-card { min-height: 320px !important; }
+  .pillars-section .pillar-card h3 {
+    font-size: clamp(18px, 2vw, 22px) !important;
+    line-height: 1.35 !important;
+    text-wrap: pretty !important;
+  }
+}
