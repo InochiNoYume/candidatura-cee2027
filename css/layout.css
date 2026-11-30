@@ -2720,3 +2720,20 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline-offset:4px}
     text-wrap: pretty !important;
   }
 }
+
+
+/* Correcciones de legibilidad para elementos del menú desplegable en móvil. */
+@media(max-width:1180px){
+ .site-header .nav-dropdown-panel{width:100%;max-width:100%;box-sizing:border-box;overflow:hidden}
+ .site-header .nav-panel-items{width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .site-header .nav-item-copy{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+ .site-header .nav-item-title,.site-header .nav-item-description{display:block;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:normal}
+ .site-header .nav-item-title{font-size:13px;line-height:1.35}
+ .site-header .nav-item-description{font-size:11px;line-height:1.45}
+ .site-header .nav-item-arrow{flex:0 0 auto;opacity:1}
+}
+@media(max-width:560px){
+ .site-header .nav-panel-items{grid-template-columns:minmax(0,1fr)}
+ .site-header .nav-item{width:100%;box-sizing:border-box;gap:9px}
+ .site-header .nav-item-copy{width:calc(100% - 42px)}
+}
