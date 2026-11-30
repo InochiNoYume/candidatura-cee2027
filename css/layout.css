@@ -2855,3 +2855,19 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline-offset:4px}
 }
 #contenido .content-narrow, #search-results, #search-results > *, #site-search { min-width: 0; max-width: 100%; }
 #search-results > * { overflow-wrap: anywhere; }
+
+
+/* Fix de buscador y barra horizontal en escritorio · 2026-11
+   No usar menú compacto en escritorio; evitar colisión del rótulo Buscar. */
+@media (min-width: 1181px) {
+  .site-header .nav-wrap { gap: clamp(10px, 1.4vw, 22px); }
+  .site-header .site-nav { flex: 1 1 auto; width: auto; gap: clamp(5px, .65vw, 10px); }
+  .site-header .site-nav > a.nav-search { flex: 0 0 auto; min-width: 42px; justify-content: center; gap: 6px; }
+}
+@media (min-width: 1181px) and (max-width: 1500px) {
+  .site-header .site-nav > a.nav-search .nav-search-label { display: none !important; }
+  .site-header .site-nav > a.nav-search { width: 42px; padding-inline: 8px; }
+}
+@media (min-width: 1501px) {
+  .site-header .site-nav > a.nav-search .nav-search-label { display: inline; }
+}
