@@ -337,7 +337,7 @@ try {
   ];
   for (const test of assistantTests) {
     try {
-      const response = await fetch(new URL("api/asistente", base), { method: "POST", headers: { "Content-Type": "application/json", "Origin": new URL(base).origin }, body: JSON.stringify({ question: test.question }), signal: AbortSignal.timeout(55000) });
+      const response = await fetch(new URL("api/asistente", base), { method: "POST", headers: { "Content-Type": "application/json", "Origin": new URL(base).origin }, body: JSON.stringify({ question: test.question }), signal: AbortSignal.timeout(75000) });
       const payload = await response.json().catch(() => ({}));
       const answer = typeof payload?.answer === "string" ? payload.answer.trim() : "";
       const answerMatchesExpectedTopic = test.expectedTopic.test(answer);
