@@ -2831,3 +2831,27 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline-offset:4px}
     box-sizing: border-box !important;
   }
 }
+
+/* PR32 · Correcciones de presentación para escritorio según capturas */
+@media (min-width: 1041px) and (max-width: 1240px) {
+  .site-header { height: 74px; }
+  .menu-toggle { display: flex !important; }
+  .site-nav {
+    display: none !important; position: absolute; top: 74px; left: 0; right: 0; z-index: 60;
+    padding: 12px 24px 22px; background: #fff; border-bottom: 1px solid var(--border-soft);
+    box-shadow: 0 18px 35px rgba(35,15,15,.11); align-items: stretch; flex-direction: column; gap: 2px;
+  }
+  .site-nav.open { display: flex !important; }
+  .site-nav a { padding: 12px 5px; font-size: 13px; }
+  .site-nav a.active:not(.nav-cta)::after { display: none; }
+  .site-nav .nav-cta { margin-top: 8px; text-align: center; }
+}
+@media (min-width: 1241px) {
+  .team-group-illustration { width: min(100%, 900px); margin-inline: auto; }
+  .team-group-illustration img { width: 100%; height: auto; max-height: 520px; aspect-ratio: 16 / 9; object-fit: contain; }
+  .escucha-banner-frame { width: min(100%, 820px); margin-inline: auto; }
+  .escucha-banner-frame img { max-height: 420px; aspect-ratio: 16 / 9; object-fit: contain; }
+  .listen-visual { flex: 0 1 360px; width: min(360px, 32vw); height: auto; aspect-ratio: 2 / 1; }
+}
+#contenido .content-narrow, #search-results, #search-results > *, #site-search { min-width: 0; max-width: 100%; }
+#search-results > * { overflow-wrap: anywhere; }
