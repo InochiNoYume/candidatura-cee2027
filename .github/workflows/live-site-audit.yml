@@ -138,6 +138,10 @@ jobs:
             console.log(`${file}: ${scores}`);
           }
           NODE
+      - name: Explain expected SEO restriction on pull-request previews
+        if: github.event_name == 'pull_request'
+        run: |
+          echo "::notice::SEO crawlability on Cloudflare Pages branch previews is intentionally restricted with x-robots-tag: noindex. Lighthouse's SEO score on this preview therefore does not represent production SEO. Keep preview noindex in place; use a production-targeted manual audit to evaluate indexability."
       - name: Upload audit reports
         if: always()
         uses: actions/upload-artifact@v7
