@@ -76,6 +76,38 @@
     '<section class="footer-group"><h2>Participación</h2><a href="'+pageBase+'escucha.html">CEAT Te Escucha</a></section>';
   }
 
+  // Aviso accesible para reportar problemas técnicos o visuales.
+  const reportFooter = document.querySelector(".site-footer");
+  if (reportFooter && !reportFooter.querySelector(".site-error-report")) {
+    const reportSection = document.createElement("section");
+    reportSection.className = "site-error-report";
+    reportSection.setAttribute("aria-labelledby", "site-error-report-title");
+    const reportInner = document.createElement("div");
+    reportInner.className = "site-error-report-inner";
+    const reportIcon = document.createElement("span");
+    reportIcon.className = "site-error-report-icon";
+    reportIcon.setAttribute("aria-hidden", "true");
+    reportIcon.textContent = "!";
+    const reportCopy = document.createElement("div");
+    reportCopy.className = "site-error-report-copy";
+    const reportHeading = document.createElement("h2");
+    reportHeading.id = "site-error-report-title";
+    reportHeading.textContent = "¿Encontraste algún error en la web?";
+    const reportFirst = document.createElement("p");
+    reportFirst.textContent = "Si ves textos descolocados, letras superpuestas, imágenes que no cargan, botones que no funcionan u otro problema, ayúdanos a corregirlo.";
+    const reportSecond = document.createElement("p");
+    reportSecond.textContent = "Escríbenos por Instagram y adjunta una captura o foto del error, indica si ocurrió en móvil, tablet o computadora y añade una breve descripción.";
+    const reportLink = document.createElement("a");
+    reportLink.href = "https://www.instagram.com/candidatura_cee2027.ceat/";
+    reportLink.target = "_blank";
+    reportLink.rel = "noopener noreferrer";
+    reportLink.textContent = "Instagram de la Candidatura ↗";
+    reportCopy.append(reportHeading, reportFirst, reportSecond, reportLink);
+    reportInner.append(reportIcon, reportCopy);
+    reportSection.append(reportInner);
+    reportFooter.insertAdjacentElement("afterbegin", reportSection);
+  }
+
   const menuButton = document.querySelector(".menu-toggle");
   const header = document.querySelector(".site-header");
   const closeMenu = () => {
