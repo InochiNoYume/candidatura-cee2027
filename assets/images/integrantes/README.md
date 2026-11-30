@@ -1,32 +1,10 @@
-# Fotografías individuales de integrantes
+# Ilustraciones genéricas de cargos
 
-Esta carpeta contiene ocho retratos vectoriales ilustrativos y ficticios para previsualizar las tarjetas. No representan a las personas reales ni deben interpretarse como fotografías.
+Esta carpeta contiene ocho SVG referenciales para las tarjetas de Nuestra lista. Son ilustraciones genéricas, no retratos ni representaciones de apariencia de personas reales.
 
-Cuando se reciban retratos reales y autorizados, se reemplazarán estos archivos conservando las referencias de cada tarjeta.
+**Decisión de proyecto:** no se utilizarán fotografías individuales de integrantes. La sección Nuestra lista conservará la fotografía grupal y los recursos ilustrativos por cargo.
 
-## Convención de nombres
-
-Usa el cargo para mantener una estructura estable, sin necesidad de incluir nombres personales en las rutas:
-
-- `presidencia.jpg`
-- `vicepresidencia.jpg`
-- `secretaria-ejecutiva.jpg`
-- `voceria.jpg`
-- `tesoreria.jpg`
-- `secretaria-actas.jpg`
-- `vocalia-deportes.jpg`
-- `vocalia-tecnico-profesional.jpg`
-
-Si se necesita más de una toma, agrega un sufijo: `presidencia-02.jpg`.
-
-## Reglas
-
-- Minúsculas, sin tildes, espacios ni caracteres especiales; separar palabras con guiones.
-- Extensiones permitidas: `.jpg`, `.jpeg`, `.png` o `.webp`; conserva la extensión real.
-- Evita incluir nombres completos u otros datos personales en los nombres de archivo.
-- Antes de incorporar una fotografía, confirma la autorización para publicarla en la web.
-
-## Recursos referenciales incluidos
+## Recursos incluidos
 
 - `presidencia-referencial.svg`
 - `vicepresidencia-referencial.svg`
@@ -37,4 +15,4 @@ Si se necesita más de una toma, agrega un sufijo: `presidencia-02.jpg`.
 - `deportes-referencial.svg`
 - `vinculacion-tp-referencial.svg`
 
-Cada recurso es una ilustración genérica, no una representación de la apariencia de la persona que ocupa el cargo.
+No reemplazar estos recursos por retratos individuales ni añadir fotografías personales a esta carpeta.
