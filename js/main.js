@@ -525,7 +525,8 @@
     const trailContext = trailCanvas.getContext("2d");
     if (trailContext) {
       let trailWidth=0,trailHeight=0,trailFrame=0,trailParticles=[];
-      let lastPointerAt=0;
+      let lastPointerAt=0,lastTrailFrameAt=0;
+      const trailFrameInterval=1000/30;
       const resizeTrail=()=>{
         const dpr=Math.min(window.devicePixelRatio||1,1.25);
         trailWidth=window.innerWidth;trailHeight=window.innerHeight;
@@ -533,8 +534,10 @@
         trailCanvas.height=Math.round(trailHeight*dpr);
         trailContext.setTransform(dpr,0,0,dpr,0,0);
       };
-      const drawTrail=()=>{
+      const drawTrail=(timestamp=0)=>{
         trailFrame=0;
+        if(timestamp-lastTrailFrameAt<trailFrameInterval){scheduleTrail();return;}
+        lastTrailFrameAt=timestamp;
         trailContext.clearRect(0,0,trailWidth,trailHeight);
         trailParticles=trailParticles.filter(p=>p.life>.045);
         trailParticles.forEach(p=>{
@@ -551,7 +554,7 @@
       };
       const addTrail=(x,y,count=3)=>{
         for(let i=0;i<count;i++){
-          if(trailParticles.length>=54)trailParticles.shift();
+          if(trailParticles.length>=36)trailParticles.shift();
           const angle=Math.random()*Math.PI*2;
           const speed=.25+Math.random()*.85;
           trailParticles.push({
@@ -565,8 +568,8 @@
       document.addEventListener("pointermove",event=>{
         if(event.pointerType!=="mouse" && event.pointerType!=="pen" && event.pointerType!=="touch") return;
         const now=performance.now();
-        if(now-lastPointerAt>=16){
-          addTrail(event.clientX,event.clientY,event.pointerType==="touch"?4:2);
+        if(now-lastPointerAt>=24){
+          addTrail(event.clientX,event.clientY,event.pointerType==="touch"?3:2);
           lastPointerAt=now;
         }
       },{passive:true});
