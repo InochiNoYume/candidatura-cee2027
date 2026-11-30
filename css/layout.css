@@ -2855,3 +2855,63 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline-offset:4px}
 }
 #contenido .content-narrow, #search-results, #search-results > *, #site-search { min-width: 0; max-width: 100%; }
 #search-results > * { overflow-wrap: anywhere; }
+
+/* PR35 · Evitar superposición en encabezados de escritorio con navegación extensa.
+   En pantallas de hasta 1500 px, se usa el menú desplegable para reservar
+   espacio al buscador y a las categorías, sin comprimir los enlaces. */
+@media (max-width: 1500px) and (min-width: 761px) {
+  .site-header { height: 78px !important; }
+  .site-header .nav-wrap {
+    position: relative !important;
+    width: calc(100% - 48px) !important;
+    max-width: var(--max) !important;
+    gap: 16px !important;
+  }
+  .site-header .brand { min-width: 0 !important; flex: 0 1 auto !important; gap: 9px !important; }
+  .site-header .brand-mark { width: 44px !important; height: 44px !important; flex: 0 0 44px !important; }
+  .site-header .brand strong { font-size: 14px !important; }
+  .site-header .brand small { font-size: 9px !important; }
+  .site-header .menu-toggle {
+    display: flex !important; flex: 0 0 44px !important; width: 44px !important; height: 44px !important;
+    align-items: center !important; justify-content: center !important;
+    border: 1px solid #e8dedd !important; border-radius: 9px !important; background: #fff !important;
+  }
+  .site-header .site-nav {
+    display: none !important; position: absolute !important; top: calc(100% + 1px) !important;
+    left: -24px !important; right: -24px !important; z-index: 1250 !important;
+    width: auto !important; max-height: calc(100svh - 80px) !important; overflow-y: auto !important;
+    overscroll-behavior: contain !important; box-sizing: border-box !important;
+    padding: 14px 20px 22px !important; gap: 5px !important;
+    align-items: stretch !important; flex-direction: column !important;
+    background: #2c0c12 !important; border: 1px solid rgba(255,255,255,.14) !important;
+    border-top: 0 !important; border-radius: 0 0 15px 15px !important;
+    box-shadow: 0 22px 38px rgba(35,15,15,.14) !important;
+  }
+  .site-header .site-nav.open, body.menu-open .site-header .site-nav { display: flex !important; }
+  .site-header .site-nav > a,
+  .site-header .site-nav > .nav-dropdown > summary {
+    display: flex !important; width: 100% !important; min-width: 0 !important; min-height: 46px !important;
+    box-sizing: border-box !important; padding: 12px 13px !important; font-size: 13px !important;
+    align-items: center !important; justify-content: flex-start !important; white-space: normal !important;
+  }
+  .site-header .site-nav > .nav-search { min-height: 46px !important; height: auto !important; }
+  .site-header .site-nav > .nav-search .nav-search-label {
+    display: inline !important; position: static !important; width: auto !important; height: auto !important;
+    clip: auto !important; clip-path: none !important; overflow: visible !important; margin: 0 !important;
+    white-space: normal !important;
+  }
+  .site-header .site-nav > .nav-search::after { display: none !important; content: none !important; }
+  .site-header .site-nav > .nav-cta { justify-content: center !important; min-height: 48px !important; margin: 5px 0 0 !important; }
+  .site-header .nav-dropdown { display: block !important; width: 100% !important; min-width: 0 !important; }
+  .site-header .nav-dropdown > summary .nav-chevron { margin-left: auto !important; }
+  .site-header .nav-dropdown > summary::after { display: none !important; content: none !important; }
+  .site-header .nav-dropdown-panel {
+    position: static !important; transform: none !important; width: 100% !important; max-width: 100% !important;
+    height: auto !important; max-height: none !important; overflow: visible !important;
+    padding: 0 10px 10px !important; border: 0 !important; border-radius: 0 0 10px 10px !important;
+    box-shadow: none !important; animation: none !important; box-sizing: border-box !important;
+    background: #3a1017 !important;
+  }
+  .site-header .nav-panel-items { width: 100% !important; grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+  .site-header .nav-item { width: 100% !important; min-width: 0 !important; box-sizing: border-box !important; }
+}
