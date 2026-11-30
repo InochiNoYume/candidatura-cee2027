@@ -132,6 +132,31 @@ const requiredPages = [
 ];
 for (const file of requiredPages) if (!fs.existsSync(file)) failures.push(`Falta página requerida: ${file}`);
 
+const sitemap = read("sitemap.xml");
+const sitemapUrls = [...sitemap.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/g)].map(match => match[1].trim());
+const expectedSitemapUrls = [
+  "https://candidatura-cee2027.pages.dev/",
+  "https://candidatura-cee2027.pages.dev/pages/lista.html",
+  "https://candidatura-cee2027.pages.dev/pages/proyecto.html",
+  "https://candidatura-cee2027.pages.dev/pages/agenda.html",
+  "https://candidatura-cee2027.pages.dev/pages/transparencia.html",
+  "https://candidatura-cee2027.pages.dev/pages/noticias.html",
+  "https://candidatura-cee2027.pages.dev/pages/galeria.html",
+  "https://candidatura-cee2027.pages.dev/pages/escucha.html",
+  "https://candidatura-cee2027.pages.dev/pages/preguntas.html",
+  "https://candidatura-cee2027.pages.dev/pages/contacto.html",
+  "https://candidatura-cee2027.pages.dev/pages/actas.html",
+  "https://candidatura-cee2027.pages.dev/pages/informes.html",
+  "https://candidatura-cee2027.pages.dev/pages/comunidad-tp.html",
+  "https://candidatura-cee2027.pages.dev/pages/memoria.html",
+  "https://candidatura-cee2027.pages.dev/pages/terminos-privacidad.html",
+  "https://candidatura-cee2027.pages.dev/pages/buscar.html"
+];
+if (sitemapUrls.length !== expectedSitemapUrls.length) failures.push("Sitemap: número de rutas indexables incorrecto");
+for (const url of expectedSitemapUrls) if (!sitemapUrls.includes(url)) failures.push("Sitemap: falta URL canonical " + url);
+if (sitemapUrls.includes("https://candidatura-cee2027.pages.dev/pages/privacidad.html")) failures.push("Sitemap: incluye la ruta antigua noindex de privacidad");
+if (!read("robots.txt").includes("Sitemap: https://candidatura-cee2027.pages.dev/sitemap.xml")) failures.push("robots.txt: falta declarar el sitemap oficial");
+
 /* Regresión del asistente Gemini: cobertura de secciones, variantes del filtro y página 404. */
 const assistantSource = read("functions/api/asistente.js");
 for (const term of ['"ejes"', '"elecciones"']) {
