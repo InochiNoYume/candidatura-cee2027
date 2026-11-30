@@ -15,7 +15,7 @@
 
   const inPages = /\/pages\//.test(window.location.pathname);
   const pageBase = inPages ? "" : "pages/";
-  const homeHref = inPages ? "../index.html" : "index.html";
+  const homeHref = inPages ? "../" : "/";
   const nav = document.querySelector(".site-nav");
   const footerLinks = document.querySelector(".footer-links");
   const escapeAttr = value => String(value).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
