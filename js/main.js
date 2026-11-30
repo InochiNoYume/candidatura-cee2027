@@ -54,7 +54,7 @@
     '<a class="nav-item '+extraClass+'" href="'+escapeAttr(entry.href)+'">' +
       '<span class="nav-item-icon" aria-hidden="true">'+entry.icon+'</span>' +
       '<span class="nav-item-copy"><span class="nav-item-title">'+entry.label+'</span>' +
-      '<span class="nav-item-description">'+entry.description+'</span></span><span class="nav-item-arrow" aria-hidden="true">↗</span></a>';
+      '<span class="nav-item-description">'+entry.description+'</span><span class="nav-item-arrow" aria-hidden="true">↗</span></a>';
   if (nav) {
     nav.innerHTML =
       '<a class="nav-home" href="'+homeHref+'"><span class="nav-home-icon" aria-hidden="true">⌂</span>Inicio</a>' +
@@ -74,6 +74,38 @@
       ).join("")+'</section>'
     ).join("") +
     '<section class="footer-group"><h2>Participación</h2><a href="'+pageBase+'escucha.html">CEAT Te Escucha</a></section>';
+  }
+
+  // Aviso accesible para reportar problemas técnicos o visuales.
+  const reportFooter = document.querySelector(".site-footer");
+  if (reportFooter && !reportFooter.querySelector(".site-error-report")) {
+    const reportSection = document.createElement("section");
+    reportSection.className = "site-error-report";
+    reportSection.setAttribute("aria-labelledby", "site-error-report-title");
+    const reportInner = document.createElement("div");
+    reportInner.className = "site-error-report-inner";
+    const reportIcon = document.createElement("span");
+    reportIcon.className = "site-error-report-icon";
+    reportIcon.setAttribute("aria-hidden", "true");
+    reportIcon.textContent = "!";
+    const reportCopy = document.createElement("div");
+    reportCopy.className = "site-error-report-copy";
+    const reportHeading = document.createElement("h2");
+    reportHeading.id = "site-error-report-title";
+    reportHeading.textContent = "¿Encontraste algún error en la web?";
+    const reportFirst = document.createElement("p");
+    reportFirst.textContent = "Si ves textos descolocados, letras superpuestas, imágenes que no cargan, botones que no funcionan u otro problema, ayúdanos a corregirlo.";
+    const reportSecond = document.createElement("p");
+    reportSecond.textContent = "Escríbenos por Instagram y adjunta una captura o foto del error, indica si ocurrió en móvil, tablet o computadora y añade una breve descripción.";
+    const reportLink = document.createElement("a");
+    reportLink.href = "https://www.instagram.com/candidatura_cee2027.ceat/";
+    reportLink.target = "_blank";
+    reportLink.rel = "noopener noreferrer";
+    reportLink.textContent = "Instagram de la Candidatura ↗";
+    reportCopy.append(reportHeading, reportFirst, reportSecond, reportLink);
+    reportInner.append(reportIcon, reportCopy);
+    reportSection.append(reportInner);
+    reportFooter.insertAdjacentElement("beforebegin", reportSection);
   }
 
   const menuButton = document.querySelector(".menu-toggle");
@@ -306,8 +338,8 @@
       let width=0,height=0,frame=0,particles=[],heroVisible=true;
       const smallScreenQuery=window.matchMedia("(max-width: 760px)");
       const isSmallScreen=()=>smallScreenQuery.matches;
-      const particleLimit=()=>isSmallScreen()?14:26;
-      const makeParticles=()=>Array.from({length:Math.min(particleLimit(),Math.max(isSmallScreen()?12:18,Math.round(width/(isSmallScreen()?42:32))))},()=>({
+      const particleLimit=()=>isSmallScreen()?8:26;
+      const makeParticles=()=>Array.from({length:Math.min(particleLimit(),Math.max(isSmallScreen()?8:18,Math.round(width/(isSmallScreen()?56:32))))},()=>({
         x:Math.random()*width,y:Math.random()*height,
         r:.7+Math.random()*1.8,vx:(Math.random()-.5)*.16,vy:-.12-Math.random()*.28,
         a:.12+Math.random()*.34,phase:Math.random()*Math.PI*2
@@ -319,10 +351,10 @@
         particles=makeParticles();
       };
       let animationRunning=false,lastFrameAt=0;
-      const frameInterval=1000/30;
+      const frameInterval=()=>isSmallScreen()?1000/20:1000/30;
       const draw=(timestamp=0)=>{
         if(document.hidden||!heroVisible){frame=0;animationRunning=false;return}
-        if(timestamp-lastFrameAt<frameInterval){frame=requestAnimationFrame(draw);return}
+        if(timestamp-lastFrameAt<frameInterval()){frame=requestAnimationFrame(draw);return}
         lastFrameAt=timestamp;
         ctx.clearRect(0,0,width,height);
         particles.forEach(p=>{
@@ -517,7 +549,7 @@
 
   // Rastro de partículas para mouse, lápiz y toques.
   // El canvas solo anima mientras hay partículas y se detiene al ocultar la página.
-  if (!reduceMotion && "requestAnimationFrame" in window) {
+  if (!reduceMotion && "requestAnimationFrame" in window && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
     const trailCanvas = document.createElement("canvas");
     trailCanvas.className = "cee-pointer-trail";
     trailCanvas.setAttribute("aria-hidden","true");

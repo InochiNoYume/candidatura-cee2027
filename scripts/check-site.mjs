@@ -157,6 +157,23 @@ for (const url of expectedSitemapUrls) if (!sitemapUrls.includes(url)) failures.
 if (sitemapUrls.includes("https://candidatura-cee2027.pages.dev/pages/privacidad.html")) failures.push("Sitemap: incluye la ruta antigua noindex de privacidad");
 if (!read("robots.txt").includes("Sitemap: https://candidatura-cee2027.pages.dev/sitemap.xml")) failures.push("robots.txt: falta declarar el sitemap oficial");
 
+/* Auditoría SEO: canonical absoluto, og:url consistente y metadatos sociales. */
+for (const file of htmlFiles) {
+  if (["403.html", "404.html", "500.html", "maintenance.html"].includes(path.basename(file))) continue;
+  const html = read(file);
+  const canonicalTag = html.match(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/i)?.[0];
+  const canonicalUrl = canonicalTag?.match(/\bhref=["']([^"']+)["']/i)?.[1];
+  const noindex = /<meta\b(?=[^>]*\bname=["']robots["'])[^>]*\bcontent=["'][^>]*noindex/i.test(html);
+  if (!canonicalUrl || !/^https?:\/\//i.test(canonicalUrl)) failures.push(file + ": falta URL canonical absoluta");
+  if (!noindex) {
+    const ogUrlTag = html.match(/<meta\b(?=[^>]*\bproperty=["']og:url["'])[^>]*>/i)?.[0];
+    const ogUrl = ogUrlTag?.match(/\bcontent=["']([^"']+)["']/i)?.[1];
+    if (!ogUrl || ogUrl !== canonicalUrl) failures.push(file + ": og:url debe coincidir con canonical");
+    if (!/<meta\b(?=[^>]*\bproperty=["']og:image["'])[^>]*>/i.test(html)) failures.push(file + ": falta og:image");
+    if (!/<meta\b(?=[^>]*\bname=["']twitter:card["'])[^>]*>/i.test(html)) failures.push(file + ": falta twitter:card");
+  }
+}
+
 /* Regresión del asistente Gemini: cobertura de secciones, variantes del filtro y página 404. */
 const assistantSource = read("functions/api/asistente.js");
 for (const term of ['"ejes"', '"elecciones"']) {

@@ -169,8 +169,11 @@ try {
           const trail = document.querySelector(".cee-pointer-trail");
           if (!launcher) errors.push("no aparece el botón del Asistente CEE");
           if (!panel) errors.push("no aparece el panel del Asistente CEE");
-          if (!reduceMotion && !trail) errors.push("no aparece el canvas de partículas aunque el movimiento está permitido");
-          if (reduceMotion && trail && getComputedStyle(trail).display !== "none") errors.push("el rastro de partículas no respeta prefers-reduced-motion");
+          const supportsFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+          // En dispositivos táctiles sin puntero preciso el rastro se omite intencionalmente
+          // para ahorrar batería y evitar animaciones innecesarias; no es un fallo.
+          if (!reduceMotion && supportsFinePointer && !trail) errors.push("no aparece el canvas de partículas en un dispositivo con puntero preciso");
+          if ((reduceMotion || !supportsFinePointer) && trail) errors.push("el rastro de partículas debería omitirse con movimiento reducido o sin puntero preciso");
           if (launcher && !/Asistente CEE/.test(launcher.textContent)) errors.push("el botón no muestra el nombre Asistente CEE");
           if (launcher && window.matchMedia("(max-width: 560px)").matches) {
             if (launcher.getBoundingClientRect().width > 64) errors.push("el lanzador móvil no está en formato compacto y puede tapar contenido");
