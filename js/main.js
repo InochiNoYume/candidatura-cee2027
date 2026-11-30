@@ -64,7 +64,7 @@
           '<div class="nav-dropdown-panel"><div class="nav-panel-heading"><strong>'+group.label+'</strong><span>'+group.description+'</span></div>' +
           '<div class="nav-panel-items">'+group.items.map(entry=>makeLink(entry)).join("")+'</div></div></details>'
       ).join("") +
-      '<a class="nav-search" href="'+pageBase+'buscar.html"><span aria-hidden="true">⌕</span><span class="nav-search-label">Buscar en el sitio</span></a>' +
+      '<a class="nav-search" aria-label="Buscar en el sitio" title="Buscar en el sitio" href="'+pageBase+'buscar.html"><span aria-hidden="true">⌕</span><span class="nav-search-label">Buscar en el sitio</span></a>' +
       '<a class="nav-cta" href="'+pageBase+'escucha.html"><span aria-hidden="true">♡</span> CEAT Te Escucha</a>';
   }
   if (footerLinks) {
