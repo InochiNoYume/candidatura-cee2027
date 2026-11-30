@@ -247,6 +247,7 @@ try {
 for (const file of htmlFiles) {
   const html = read(file);
   if (!/<title>\s*[^<]+<\/title>/i.test(html)) failures.push(`${file}: falta un título de página`);
+  if (!["403.html", "404.html", "500.html", "maintenance.html"].includes(path.basename(file)) && !/<link\b(?=[^>]*\brel=["\']canonical["\'])(?=[^>]*\bhref=["\']https?:\/\/[^"\']+["\'])[^>]*>/i.test(html)) failures.push(`${file}: falta URL canonical absoluta`);
   if (file !== "404.html" && !/<meta\b[^>]*name=["']description["'][^>]*content=["'][^"']+["']/i.test(html))
     failures.push(`${file}: falta una meta description`);
   if (file !== "404.html" && !/<a\b[^>]*class=["'][^"']*skip-link[^"']*["'][^>]*href=["']#contenido["']/i.test(html))
