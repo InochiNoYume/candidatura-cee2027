@@ -76,6 +76,15 @@
     '<section class="footer-group"><h2>Participación</h2><a href="'+pageBase+'escucha.html">CEAT Te Escucha</a></section>';
   }
 
+  // Aviso global para reportar errores visuales o técnicos.
+  const reportNoticeMarkup = '<section class="site-error-report" aria-labelledby="site-error-report-title"><div class="site-error-report-inner"><span class="site-error-report-icon" aria-hidden="true">!</span><div class="site-error-report-copy"><h2 id="site-error-report-title">¿Encontraste algún error en la web?</h2><p>Si ves textos descolocados, letras superpuestas, imágenes que no cargan, botones que no funcionan u otro problema, ayúdanos a corregirlo.</p><p>Escríbenos por Instagram y adjunta una captura o foto del error, indica si ocurrió en <strong>móvil, tablet o computadora</strong> y añade una breve descripción.</p><a href="https://www.instagram.com/candidatura_cee2027.ceat/" target="_blank" rel="noopener noreferrer">Instagram de la Candidatura ↗</a></div></div></section>';
+  const siteFooter = document.querySelector(".site-footer");
+  if (siteFooter && !siteFooter.querySelector(".site-error-report")) {
+    siteFooter.insertAdjacentHTML("afterbegin",reportNoticeMarkup);
+  } else if (!siteFooter && !document.querySelector(".site-error-report")) {
+    document.body.insertAdjacentHTML("beforeend",reportNoticeMarkup);
+  }
+
   const menuButton = document.querySelector(".menu-toggle");
   const header = document.querySelector(".site-header");
   const closeMenu = () => {
