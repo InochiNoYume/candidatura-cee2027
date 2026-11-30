@@ -247,7 +247,16 @@ try {
 for (const file of htmlFiles) {
   const html = read(file);
   if (!/<title>\s*[^<]+<\/title>/i.test(html)) failures.push(`${file}: falta un título de página`);
-  if (!["403.html", "404.html", "500.html", "maintenance.html"].includes(path.basename(file)) && !/<link\b(?=[^>]*\brel=["\']canonical["\'])(?=[^>]*\bhref=["\']https?:\/\/[^"\']+["\'])[^>]*>/i.test(html)) failures.push(`${file}: falta URL canonical absoluta`);
+  if (!["403.html", "404.html", "500.html", "maintenance.html"].includes(path.basename(file))) {
+    const canonicalTag = html.match(/<link\\b(?=[^>]*\\brel=["\']canonical["\'])[^>]*>/i)?.[0];
+    const canonicalUrl = canonicalTag?.match(/\\bhref=["\']([^"\']+)["\']/i)?.[1];
+    const ogUrlTag = html.match(/<meta\\b(?=[^>]*\\bproperty=["\']og:url["\'])[^>]*>/i)?.[0];
+    const ogUrl = ogUrlTag?.match(/\\bcontent=["\']([^"\']+)["\']/i)?.[1];
+    if (!canonicalUrl || !/^https?:\\/\\//i.test(canonicalUrl)) failures.push(`${file}: falta URL canonical absoluta`);
+    if (!ogUrl || ogUrl !== canonicalUrl) failures.push(`${file}: og:url debe coincidir con canonical`);
+    if (!/<meta\\b(?=[^>]*\\bproperty=["\']og:image["\'])[^>]*>/i.test(html)) failures.push(`${file}: falta og:image`);
+    if (!/<meta\\b(?=[^>]*\\bname=["\']twitter:card["\'])[^>]*>/i.test(html)) failures.push(`${file}: falta twitter:card`);
+  }
   if (file !== "404.html" && !/<meta\b[^>]*name=["']description["'][^>]*content=["'][^"']+["']/i.test(html))
     failures.push(`${file}: falta una meta description`);
   if (file !== "404.html" && !/<a\b[^>]*class=["'][^"']*skip-link[^"']*["'][^>]*href=["']#contenido["']/i.test(html))
