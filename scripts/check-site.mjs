@@ -330,6 +330,8 @@ for (const file of ["pages/galeria.html","pages/proyecto.html"]) {
     if (!/\bdecoding=["']async["']/i.test(image[1])) failures.push(`${file}: imagen de contenido sin decoding="async"`);
   }
 }
+const liveAuditSource = read("scripts/audit-live-site.mjs");
+if (!liveAuditSource.includes('"wcag22aa"')) failures.push("Auditoría accesible: debe incluir comprobaciones WCAG 2.2 AA.");
 const searchSource = read("js/search.js");
 if (!searchSource.includes('.normalize("NFD")') || !searchSource.includes("0300") || !searchSource.includes("036f"))
   failures.push("Buscador: falta normalización de tildes para búsquedas más flexibles");
