@@ -82,7 +82,7 @@ try {
           imagesWithoutAlt: [...document.images].filter(image => !image.hasAttribute("alt")).length
         }));
         const axe = await new AxeBuilder({ page })
-          .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"])
+          .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
           .analyze();
         // Prueba funcional de cada filtro: compara lo visible con sus categorías reales.
         const filterChecks = await page.evaluate(() => {
@@ -337,7 +337,7 @@ try {
   ];
   for (const test of assistantTests) {
     try {
-      const response = await fetch(new URL("api/asistente", base), { method: "POST", headers: { "Content-Type": "application/json", "Origin": new URL(base).origin }, body: JSON.stringify({ question: test.question }), signal: AbortSignal.timeout(55000) });
+      const response = await fetch(new URL("api/asistente", base), { method: "POST", headers: { "Content-Type": "application/json", "Origin": new URL(base).origin }, body: JSON.stringify({ question: test.question }), signal: AbortSignal.timeout(75000) });
       const payload = await response.json().catch(() => ({}));
       const answer = typeof payload?.answer === "string" ? payload.answer.trim() : "";
       const answerMatchesExpectedTopic = test.expectedTopic.test(answer);

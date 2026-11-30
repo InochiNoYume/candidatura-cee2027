@@ -1,41 +1,41 @@
 # Recursos de imagen · CEE 2027
 
-Esta carpeta organiza los recursos gráficos utilizados por el sitio. Mantén los nombres en minúsculas, sin espacios ni tildes, y conserva siempre la extensión real del archivo.
+Esta carpeta organiza los recursos gráficos utilizados por el sitio. Mantén nombres descriptivos y conserva siempre la extensión real.
 
 ## Carpetas
 
-- `logo/`: logotipo institucional y, si se entrega, identidad gráfica oficial de la candidatura.
-- `illustrations/`: ilustraciones conceptuales SVG utilizadas actualmente como recursos de referencia.
-- `inicio/`: fotografías previstas para la portada y el bloque «Tu voz también construye».
-- `ejes/`: contiene las cinco imágenes JPEG ya subidas; sus nombres exactos están en `ejes/README.md`. Las ilustraciones SVG actuales se mantienen en `illustrations/` hasta integrar y revisar las fotografías.
-- `integrantes/`: retratos individuales autorizados.
-- `grupo/`: fotografías grupales autorizadas.
-- `actividades/`: fotografías de actividades reales autorizadas; se reutilizan en Galería y Memoria.
+- `logo/`: logotipo institucional y elementos de identidad autorizados.
+- `illustrations/`: ilustraciones conceptuales SVG de apoyo.
+- `inicio/`: recursos visuales para portada y «Tu voz también construye».
+- `ejes/`: cinco JPEG referenciales; los nombres y avisos de uso se describen en `ejes/README.md`.
+- `integrantes/`: ilustraciones genéricas de cargos, no retratos; **no se utilizarán fotografías individuales**.
+- `grupo/`: fotografía grupal autorizada, utilizada en Inicio y Nuestra lista.
+- `actividades/`: registros reales autorizados de actividades; solo se agregan cuando existan.
 - `noticias/`: imágenes opcionales para noticias y comunicados.
-- `comunidad-tp/`: imágenes opcionales de proyectos y experiencias técnico-profesionales.
+- `comunidad-tp/`: recursos de proyectos y experiencias técnico-profesionales.
 - `og/`: imagen de vista previa para redes y mensajería.
 
-## Qué se necesita por sección
+## Recursos por sección
 
-| Sección del sitio | Carpeta | Necesidad |
+| Sección | Carpeta | Uso |
 | --- | --- | --- |
-| Inicio · imagen principal | `inicio/` | Recomendada; reemplazará la ilustración actual cuando llegue una fotografía real. |
-| Inicio · «Tu voz también construye» | `inicio/` | Recomendada; reemplazará la ilustración de participación actual. |
-| Nuestra lista | `integrantes/` y `grupo/` | Retratos y fotografía grupal, solo si se entregan y autorizan. |
-| Proyecto · cinco ejes | `ejes/` | Cinco archivos JPEG ya están en el repositorio; falta revisión visual e integración en la página. |
-| Noticias | `noticias/` | Opcional, una imagen por noticia cuando aporte contexto. |
-| Galería y Memoria | `actividades/` y `grupo/` | Solo registros reales de actividades o encuentros. |
+| Inicio · portada | `inicio/` | Ilustración referencial hasta disponer de una fotografía autorizada. |
+| Inicio · «Tu voz también construye» | `inicio/` | Imagen de apoyo de participación. |
+| Nuestra lista | `grupo/` e `integrantes/` | Foto grupal e ilustraciones genéricas por cargo; no se usarán retratos individuales. |
+| Proyecto · cinco ejes | `ejes/` | Recursos referenciales de los cinco ejes, con aviso de procedencia. |
+| Noticias | `noticias/` | Opcional, solo si aporta contexto a una publicación real. |
+| Galería y Memoria | `actividades/` y `grupo/` | Registros reales de actividades o encuentros autorizados. |
 | Comunidad TP | `comunidad-tp/` | Opcional; proyectos y experiencias reales de especialidad. |
-| Agenda, Transparencia, Actas, Informes, Contacto y Preguntas | — | No requieren fotografías para funcionar correctamente. |
+| Agenda, Transparencia, Actas, Informes, Contacto y Preguntas | — | No requieren fotografías para funcionar. |
 
-Cada subcarpeta contiene su propio `README.md` con los nombres exactos sugeridos y las reglas de uso.
+Cada subcarpeta contiene un `README.md` con sus reglas de uso.
 
 ## Reglas generales
 
-- Usa nombres descriptivos en minúsculas, sin espacios, tildes ni caracteres especiales; separa palabras con guiones.
-- Conserva la extensión auténtica: no cambies un JPG a PNG solo renombrando el archivo.
+- Usa nombres descriptivos en minúsculas, sin espacios ni tildes; separa palabras con guiones.
+- Conserva la extensión auténtica; no cambies formatos solo renombrando archivos.
 - Para fotografías, prefiere WebP o JPEG optimizado; conserva PNG cuando necesites transparencia.
 - Para ilustraciones vectoriales, usa SVG limpio y accesible.
 - No publiques fotografías de estudiantes sin autorización.
 - No uses imágenes de muestra como evidencia de actividades realizadas.
-- Al cambiar el nombre o la ubicación de un recurso, actualiza todas sus referencias HTML/CSS y verifica que no queden enlaces rotos.
+- Al cambiar un recurso, actualiza sus referencias HTML/CSS y comprueba que no queden rutas rotas.

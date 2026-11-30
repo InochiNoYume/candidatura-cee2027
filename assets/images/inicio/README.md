@@ -1,8 +1,8 @@
-# Imágenes de la página de inicio
+# Recursos visuales de la página de inicio
 
-Las cinco tarjetas del bloque «Plan de trabajo» de Inicio utilizan **las mismas fotografías referenciales que la página Proyecto**, para mantener una identidad visual coherente entre ambas páginas.
+Las cinco tarjetas del bloque «Plan de trabajo» de Inicio utilizan los mismos JPEG referenciales que la página Proyecto, para mantener una identidad visual coherente.
 
-## Fotografías compartidas por Inicio y Proyecto
+## Fotografías referenciales compartidas
 
 | Archivo | Eje |
 | --- | --- |
@@ -12,15 +12,13 @@ Las cinco tarjetas del bloque «Plan de trabajo» de Inicio utilizan **las misma
 | `eje-04-identidad-vinculacion-tp.jpeg` | Identidad y vinculación técnico-profesional. |
 | `eje-05-bienestar-participacion.jpeg` | Bienestar y participación estudiantil. |
 
-En Inicio y Proyecto se muestra el aviso: «Imagen referencial · localizada mediante Google Imágenes · se actualizará próximamente».
+Las licencias de las imágenes están confirmadas para el uso en el sitio. Se describen como referenciales y no como registros de actividades realizadas. Mantén las referencias de origen y licencia disponibles en los registros del proyecto; no atribuyas la licencia a Google Imágenes.
 
-**Importante:** Google Imágenes es un buscador, no el autor ni una licencia de reutilización. Antes de la publicación definitiva, se debe confirmar la procedencia y los permisos o sustituir estas imágenes por fotografías propias autorizadas del establecimiento.
-
-## Fotografías adicionales pendientes
+## Recursos adicionales
 
 | Nombre exacto | Uso | Estado |
 | --- | --- | --- |
-| `portada-cee-2027-referencial.svg` | Ilustración vectorial temporal de la portada principal. | Incorporada; pendiente de fotografía real autorizada. |
-| `tu-voz-tambien-construye.jpeg` | Imagen del bloque «Tu voz también construye» / CEAT Te Escucha. | Ya existe en el repositorio; ahora se muestra en Inicio. |
+| `portada-cee-2027-referencial.svg` | Ilustración temporal de la portada. | Incorporada; referencial, no fotografía real. |
+| `tu-voz-tambien-construye.jpeg` | Imagen del bloque «Tu voz también construye» / CEAT Te Escucha. | Incorporada y visible en Inicio. |
 
-Para estas fotografías adicionales, se recomienda formato WebP optimizado y orientación horizontal. Confirma los permisos correspondientes de las personas que aparezcan.
+No sustituyas imágenes por fotografías sin confirmar su pertinencia y autorización. Mantén el formato horizontal y comprueba el encuadre en móvil, tablet y escritorio.

@@ -19,12 +19,14 @@ Gemini debe basarse exclusivamente en el contenido recuperado, no inventar nombr
 
 ## Estabilidad y diagnóstico
 
+El presupuesto máximo aproximado del servidor es de 65,4 segundos para tres intentos de Gemini (20 s cada uno más esperas de 0,9, 1,8 y 2,7 s), además de hasta 5 s para recuperar las páginas oficiales en paralelo. El timeout del cliente debe ser superior a ese presupuesto para evitar desconectar antes de que finalice el último reintento.
+
 - Las solicitudes a Gemini tienen un timeout de 20 segundos y un máximo de tres intentos.
 - Solo se reintentan errores transitorios de red y HTTP 408, 429, 500, 502, 503 y 504, con espera incremental breve.
 - Los errores de autenticación, permisos, modelo y parámetros no se reintentan indefinidamente.
 - Se valida el JSON, el alcance, el texto de respuesta y la presencia de fuentes oficiales antes de mostrar una respuesta.
 - Los registros del servidor indican estado HTTP, modelo, tipo de fallo, cantidad de fuentes y duración; nunca deben registrar la clave ni la pregunta.
-- El cliente espera hasta 55 segundos y muestra mensajes comprensibles si Gemini tarda o falla.
+- El cliente espera hasta 75 segundos y muestra mensajes comprensibles si Gemini tarda o falla.
 
 El límite básico de diez consultas por hora se mantiene en memoria por instancia de Function; no equivale a un límite global. Añade una regla de Rate Limiting administrada en Cloudflare para `/api/asistente` antes de publicar ampliamente.
 

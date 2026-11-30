@@ -132,6 +132,31 @@ const requiredPages = [
 ];
 for (const file of requiredPages) if (!fs.existsSync(file)) failures.push(`Falta página requerida: ${file}`);
 
+const sitemap = read("sitemap.xml");
+const sitemapUrls = [...sitemap.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/g)].map(match => match[1].trim());
+const expectedSitemapUrls = [
+  "https://candidatura-cee2027.pages.dev/",
+  "https://candidatura-cee2027.pages.dev/pages/lista.html",
+  "https://candidatura-cee2027.pages.dev/pages/proyecto.html",
+  "https://candidatura-cee2027.pages.dev/pages/agenda.html",
+  "https://candidatura-cee2027.pages.dev/pages/transparencia.html",
+  "https://candidatura-cee2027.pages.dev/pages/noticias.html",
+  "https://candidatura-cee2027.pages.dev/pages/galeria.html",
+  "https://candidatura-cee2027.pages.dev/pages/escucha.html",
+  "https://candidatura-cee2027.pages.dev/pages/preguntas.html",
+  "https://candidatura-cee2027.pages.dev/pages/contacto.html",
+  "https://candidatura-cee2027.pages.dev/pages/actas.html",
+  "https://candidatura-cee2027.pages.dev/pages/informes.html",
+  "https://candidatura-cee2027.pages.dev/pages/comunidad-tp.html",
+  "https://candidatura-cee2027.pages.dev/pages/memoria.html",
+  "https://candidatura-cee2027.pages.dev/pages/terminos-privacidad.html",
+  "https://candidatura-cee2027.pages.dev/pages/buscar.html"
+];
+if (sitemapUrls.length !== expectedSitemapUrls.length) failures.push("Sitemap: número de rutas indexables incorrecto");
+for (const url of expectedSitemapUrls) if (!sitemapUrls.includes(url)) failures.push("Sitemap: falta URL canonical " + url);
+if (sitemapUrls.includes("https://candidatura-cee2027.pages.dev/pages/privacidad.html")) failures.push("Sitemap: incluye la ruta antigua noindex de privacidad");
+if (!read("robots.txt").includes("Sitemap: https://candidatura-cee2027.pages.dev/sitemap.xml")) failures.push("robots.txt: falta declarar el sitemap oficial");
+
 /* Regresión del asistente Gemini: cobertura de secciones, variantes del filtro y página 404. */
 const assistantSource = read("functions/api/asistente.js");
 for (const term of ['"ejes"', '"elecciones"']) {
@@ -246,6 +271,19 @@ try {
 /* Auditoría ampliada: metadatos, accesibilidad básica, recursos CSS y rutas del menú dinámico. */
 for (const file of htmlFiles) {
   const html = read(file);
+  if (!["403.html", "404.html", "500.html", "maintenance.html"].includes(path.basename(file))) {
+    const canonicalTag = html.match(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/i)?.[0];
+    const canonicalUrl = canonicalTag?.match(/\bhref=["']([^"']+)["']/i)?.[1];
+    const noindex = /<meta\b(?=[^>]*\bname=["']robots["'])[^>]*\bcontent=["'][^"']*noindex/i.test(html);
+    if (!canonicalUrl || !/^https?:\/\//i.test(canonicalUrl)) failures.push(file + ": falta URL canonical absoluta");
+    if (!noindex) {
+      const ogUrlTag = html.match(/<meta\b(?=[^>]*\bproperty=["']og:url["'])[^>]*>/i)?.[0];
+      const ogUrl = ogUrlTag?.match(/\bcontent=["']([^"']+)["']/i)?.[1];
+      if (!ogUrl || ogUrl !== canonicalUrl) failures.push(file + ": og:url debe coincidir con canonical");
+      if (!/<meta\b(?=[^>]*\bproperty=["']og:image["'])[^>]*>/i.test(html)) failures.push(file + ": falta og:image");
+      if (!/<meta\b(?=[^>]*\bname=["']twitter:card["'])[^>]*>/i.test(html)) failures.push(file + ": falta twitter:card");
+    }
+  }
   if (!/<title>\s*[^<]+<\/title>/i.test(html)) failures.push(`${file}: falta un título de página`);
   if (file !== "404.html" && !/<meta\b[^>]*name=["']description["'][^>]*content=["'][^"']+["']/i.test(html))
     failures.push(`${file}: falta una meta description`);
@@ -292,6 +330,8 @@ for (const file of ["pages/galeria.html","pages/proyecto.html"]) {
     if (!/\bdecoding=["']async["']/i.test(image[1])) failures.push(`${file}: imagen de contenido sin decoding="async"`);
   }
 }
+const liveAuditSource = read("scripts/audit-live-site.mjs");
+if (!liveAuditSource.includes('"wcag22aa"')) failures.push("Auditoría accesible: debe incluir comprobaciones WCAG 2.2 AA.");
 const searchSource = read("js/search.js");
 if (!searchSource.includes('.normalize("NFD")') || !searchSource.includes("0300") || !searchSource.includes("036f"))
   failures.push("Buscador: falta normalización de tildes para búsquedas más flexibles");
