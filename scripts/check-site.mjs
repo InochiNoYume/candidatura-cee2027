@@ -108,7 +108,9 @@ for (const file of htmlFiles) {
     let clean;
     try { clean = decodeURIComponent((pathname || "").split("?")[0]); }
     catch { failures.push(`${file}: URL local mal codificada: ${raw}`); continue; }
-    const target = path.resolve(clean.startsWith("/") ? "." : path.dirname(file), clean.replace(/^\/+/, "") || path.basename(file));
+    let target = path.resolve(clean.startsWith("/") ? "." : path.dirname(file), clean.replace(/^\/+/, "") || path.basename(file));
+    // Cloudflare Pages serves HTML files through clean URLs; resolve extensionless routes to their .html source.
+    if (!fs.existsSync(target) && !path.extname(target) && fs.existsSync(target + ".html")) target += ".html";
     if (!fs.existsSync(target)) {
       failures.push(`${file}: destino local inexistente: ${raw}`);
       continue;
