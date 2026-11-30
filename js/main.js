@@ -54,7 +54,7 @@
     '<a class="nav-item '+extraClass+'" href="'+escapeAttr(entry.href)+'">' +
       '<span class="nav-item-icon" aria-hidden="true">'+entry.icon+'</span>' +
       '<span class="nav-item-copy"><span class="nav-item-title">'+entry.label+'</span>' +
-      '<span class="nav-item-description">'+entry.description+'</span><span class="nav-item-arrow" aria-hidden="true">↗</span></a>';
+      '<span class="nav-item-description">'+entry.description+'</span><span class="nav-item-arrow" aria-hidden="true">↗</span></span></a>';
   if (nav) {
     nav.innerHTML =
       '<a class="nav-home" href="'+homeHref+'"><span class="nav-home-icon" aria-hidden="true">⌂</span>Inicio</a>' +
